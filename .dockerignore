@@ -1,0 +1,8 @@
+node_modules
+.next
+.git
+.env
+.env.local
+*.log
+scripts/scrape.js
+scripts/encode-agrodir.js

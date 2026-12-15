@@ -869,6 +869,7 @@ function CTASection() {
     name: '',
     phone: '',
     message: '',
+    consent: false,
   })
   const [sending, setSending] = useState(false)
   const [sent, setSent] = useState(false)
@@ -881,15 +882,24 @@ function CTASection() {
       setError('Пожалуйста, заполните имя и телефон')
       return
     }
+    if (!formData.consent) {
+      setError('Нужно согласие на обработку персональных данных')
+      return
+    }
     setSending(true)
     try {
-      await fetch('/api/contact', {
+      const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, page: window.location.pathname }),
       })
+      if (!response.ok) {
+        const data = await response.json().catch(() => ({}))
+        setError(data.error || 'Не удалось отправить заявку')
+        return
+      }
       setSent(true)
-      setFormData({ name: '', phone: '', message: '' })
+      setFormData({ name: '', phone: '', message: '', consent: false })
     } catch {
       setError('Произошла ошибка. Попробуйте ещё раз.')
     } finally {
@@ -1013,6 +1023,27 @@ function CTASection() {
                           className="bg-white/10 border-white/20 text-white placeholder:text-green-200/50 focus:border-green-300"
                         />
                       </div>
+                      <label className="flex items-start gap-2 text-sm text-green-100 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={formData.consent}
+                          onChange={(e) =>
+                            setFormData((p) => ({ ...p, consent: e.target.checked }))
+                          }
+                          className="mt-1 h-4 w-4"
+                        />
+                        <span>
+                          Согласен с{' '}
+                          <a
+                            href="/privacy"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="underline hover:text-white"
+                          >
+                            политикой обработки персональных данных
+                          </a>
+                        </span>
+                      </label>
                       {error && (
                         <p className="text-sm text-red-300">{error}</p>
                       )}

@@ -27,14 +27,11 @@ export const metadata: Metadata = {
     "Пермский край",
   ],
   authors: [{ name: "Ферма Под Ключ" }],
-  icons: {
-    icon: "https://z-cdn.chatglm.cn/z-ai/static/logo.svg",
-  },
   openGraph: {
     title: "Ферма Под Ключ | Строительство молочных ферм под ключ",
     description:
       "Проектирование, строительство и сопровождение молочных ферм. Подбор оборудования, помощь с субсидиями. Пермь и регионы.",
-    url: "https://preview-chat-423acf46-a44b-4a14-b448-69fcb1af8323.space.z.ai/",
+    url: "https://agrodir.ru/",
     siteName: "Ферма Под Ключ",
     type: "website",
     locale: "ru_RU",

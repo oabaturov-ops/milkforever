@@ -148,7 +148,10 @@ export default function Footer() {
         <Separator className="my-8" />
 
         <div className="text-center text-sm text-muted-foreground">
-          © {new Date().getFullYear()} Ферма Под Ключ. Все права защищены.
+          © {new Date().getFullYear()} Ферма Под Ключ. Все права защищены.{' '}
+          <a href="/privacy" className="underline hover:text-primary">
+            Политика обработки персональных данных
+          </a>
         </div>
       </div>
     </footer>
