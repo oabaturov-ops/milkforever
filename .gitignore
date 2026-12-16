@@ -56,7 +56,6 @@ server.log
 # Database
 /db/
 /prisma/
-/scripts/
 
 # Data that should not be committed (blog-data.json is committed)
 # public/blog images are committed
